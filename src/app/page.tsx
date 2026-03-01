@@ -3,6 +3,7 @@ import Problem from "@/components/sections/problem";
 import Framework from "@/components/sections/framework";
 import CaseStudy from "@/components/sections/case-study";
 import Process from "@/components/sections/process";
+import About from "@/components/sections/about";
 
 export default function Home() {
   return (
@@ -12,7 +13,8 @@ export default function Home() {
       <Framework />
       <CaseStudy />
       <Process />
-      {/* About and CTA sections coming next */}
+      <About />
+      {/* Final CTA and Footer coming next */}
     </main>
   );
 }
