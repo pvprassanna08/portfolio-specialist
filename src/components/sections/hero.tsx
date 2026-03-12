@@ -11,6 +11,7 @@ import {
   Settings,
   Calendar
 } from "lucide-react";
+import SystemFlow from "./system-flow";
 
 const capabilities = [
   { icon: <Monitor size={18} />, label: "Business Websites" },
@@ -92,10 +93,15 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Visual Placeholder (We will replace this with the REAL diagram in the next step) */}
-      <div className="mt-20 w-full max-w-5xl aspect-video rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-black/50 backdrop-blur-sm flex items-center justify-center relative overflow-hidden shadow-2xl">
-         <p className="text-gray-400 font-mono text-sm">[ Animated System Flow Diagram - Coming in Next Step ]</p>
-      </div>
+      {/* Real Animated Diagram - Changed overflow-hidden to overflow-visible */}
+      <motion.div 
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.6 }}
+        className="mt-20 w-full max-w-5xl rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-black/50 backdrop-blur-sm relative overflow-visible shadow-2xl"
+      >
+         <SystemFlow />
+      </motion.div>
     </section>
   );
 };

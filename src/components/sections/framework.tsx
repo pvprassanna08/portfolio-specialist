@@ -2,28 +2,28 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, Zap, BarChart3, Layers } from "lucide-react";
+import { Monitor, LayoutDashboard, Zap, Share2 } from "lucide-react";
 
 const modules = [
   {
-    title: "Omni-Channel Capture",
-    description: "Unified lead ingestion from social, web, and third-party aggregators into a single high-speed entry point.",
-    icon: <Layers className="text-blue-500" size={24} />,
+    title: "Website Development",
+    description: "Building fast, clean, and professional websites that help your business stand out and attract customers.",
+    icon: <Monitor className="text-blue-500" size={24} />,
   },
   {
-    title: "Automated Nurture",
-    description: "Behavior-triggered communication flows that keep prospects engaged without manual intervention.",
+    title: "Dashboard Development",
+    description: "Creating custom internal tools to help you manage your student data, orders, or daily operations easily.",
+    icon: <LayoutDashboard className="text-blue-500" size={24} />,
+  },
+  {
+    title: "Automation",
+    description: "Automating repetitive tasks like fee reminders, payment notifications, and WhatsApp alerts to save you time.",
     icon: <Zap className="text-blue-500" size={24} />,
   },
   {
-    title: "Conversion Logic",
-    description: "Smart scoring and routing that ensures your admissions team focuses only on the highest-intent leads.",
-    icon: <ShieldCheck className="text-blue-500" size={24} />,
-  },
-  {
-    title: "Insight Analytics",
-    description: "Real-time dashboards tracking every dollar from initial click to final enrollment deposit.",
-    icon: <BarChart3 className="text-blue-500" size={24} />,
+    title: "System Integration",
+    description: "Connecting your website, dashboards, and tools into one simple workflow that runs without manual effort.",
+    icon: <Share2 className="text-blue-500" size={24} />,
   },
 ];
 
@@ -40,7 +40,7 @@ const Framework = () => {
             transition={{ duration: 0.5 }}
             className="text-xs font-bold tracking-[0.2em] text-blue-600 uppercase mb-4"
           >
-            The Framework
+            My Approach
           </motion.h2>
           <motion.h3 
             initial={{ opacity: 0, y: 20 }}
@@ -49,8 +49,8 @@ const Framework = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl md:text-5xl font-bold tracking-tight mb-6"
           >
-            A 4-part system built for <br />
-            <span className="text-gray-400 font-medium italic">unprecedented growth.</span>
+            How I Build <br />
+            <span className="text-gray-400 font-medium italic">Business Systems.</span>
           </motion.h3>
         </div>
 
@@ -59,8 +59,8 @@ const Framework = () => {
           {modules.map((module, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="flex gap-6 group"
