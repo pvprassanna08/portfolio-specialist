@@ -2,32 +2,28 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Search, PenTool, Terminal, LineChart } from "lucide-react";
+import { Search, PenTool, Code, Rocket } from "lucide-react";
 
 const steps = [
   {
-    title: "System Audit",
-    description: "I map your existing lead flow, identifying every leak and technical bottleneck in your current admissions process.",
+    title: "Business Discovery",
+    description: "I study your current business tasks to see which parts can be made easier with a website or an automated tool.",
     icon: <Search className="text-blue-500" size={24} />,
-    color: "bg-blue-500"
   },
   {
-    title: "Architecture Design",
-    description: "Creating the blueprint for your automated engine, including CRM workflows, lead scoring logic, and attribution tracking.",
+    title: "System Design",
+    description: "I create a simple blueprint showing how your new dashboard or website will work and how it will connect to your operations.",
     icon: <PenTool className="text-blue-500" size={24} />,
-    color: "bg-blue-500"
   },
   {
-    title: "Technical Implementation",
-    description: "Building the custom connectors and automation scripts. I handle the API integrations and CRM configuration.",
-    icon: <Terminal className="text-blue-500" size={24} />,
-    color: "bg-blue-500"
+    title: "Development & Build",
+    description: "I build the actual software, set up the database, and connect the automated reminders like WhatsApp or Email.",
+    icon: <Code className="text-blue-500" size={24} />,
   },
   {
-    title: "Optimization & Scale",
-    description: "Launch and iterative testing. We use real-time data to refine the automation and maximize your ROI.",
-    icon: <LineChart className="text-blue-500" size={24} />,
-    color: "bg-blue-500"
+    title: "Launch & Training",
+    description: "Once the system is ready, I show you and your team how to use it and make sure it runs perfectly every day.",
+    icon: <Rocket className="text-blue-500" size={24} />,
   }
 ];
 
@@ -38,17 +34,17 @@ const Process = () => {
         {/* Section Header */}
         <div className="mb-20">
           <h2 className="text-xs font-bold tracking-[0.2em] text-blue-600 uppercase mb-4 text-center">
-            The Methodology
+            My Process
           </h2>
           <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-center">
-            How we build your <br />
-            <span className="text-gray-400 font-medium italic text-3xl md:text-5xl">conversion engine.</span>
+            From business idea <br />
+            <span className="text-gray-400 font-medium italic text-3xl md:text-5xl">to working system.</span>
           </h3>
         </div>
 
         {/* Timeline Stepper */}
         <div className="relative">
-          {/* Vertical Line - Hidden on small screens, visible on md+ */}
+          {/* Vertical Line - Visible on md+ */}
           <div className="absolute left-[23px] top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-800 hidden md:block" />
 
           <div className="space-y-12">
