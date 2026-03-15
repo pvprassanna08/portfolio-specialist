@@ -29,7 +29,8 @@ const problems = [
 
 const Problem = () => {
   return (
-    <section id="problem" className="py-24 px-6 bg-gray-50 dark:bg-[#050505]">
+    // Changed bg-gray-50 dark:bg-[#050505] to bg-transparent
+    <section id="problem" className="py-24 px-6 bg-transparent">
       <div className="max-w-5xl mx-auto">
         <div className="mb-16">
           <motion.h2 
@@ -70,6 +71,7 @@ const Problem = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
+              // Note: We keep bg-white/bg-black on the cards themselves so they stay readable
               className="p-8 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-black hover:border-red-500/30 transition-all duration-300 group"
             >
               <div className="mb-4 p-3 w-fit rounded-lg bg-red-50 dark:bg-red-500/10 transition-colors group-hover:bg-red-100 dark:group-hover:bg-red-500/20">

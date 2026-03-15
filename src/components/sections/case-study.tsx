@@ -12,7 +12,8 @@ import {
 
 const CaseStudy = () => {
   return (
-    <section id="case-studies" className="py-24 px-6 bg-gray-50 dark:bg-[#050505]">
+    // Changed bg-gray-50 dark:bg-[#050505] to bg-transparent
+    <section id="case-studies" className="py-24 px-6 bg-transparent">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-16">

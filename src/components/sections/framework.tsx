@@ -29,7 +29,8 @@ const modules = [
 
 const Framework = () => {
   return (
-    <section id="framework" className="py-24 px-6 bg-white dark:bg-black overflow-hidden">
+    // Changed bg-white dark:bg-black to bg-transparent
+    <section id="framework" className="py-24 px-6 bg-transparent overflow-hidden">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -60,7 +61,7 @@ const Framework = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="flex gap-6 group"

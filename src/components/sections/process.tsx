@@ -29,7 +29,8 @@ const steps = [
 
 const Process = () => {
   return (
-    <section id="process" className="py-24 px-6 bg-gray-50 dark:bg-[#050505]">
+    // Changed bg-gray-50 dark:bg-[#050505] to bg-transparent
+    <section id="process" className="py-24 px-6 bg-transparent">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <div className="mb-20">
