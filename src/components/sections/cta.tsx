@@ -3,16 +3,19 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar, MessageCircle } from "lucide-react";
+import { useModals } from "@/lib/modal-context";
 
 const CTA = () => {
+  // Extract both open functions from our context
+  const { openBookingModal, openContactModal } = useModals();
+
   return (
     <section className="py-24 px-6 bg-transparent">
       <div className="max-w-5xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          // amount: 0.2 means the animation starts when 20% of the card is visible
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative rounded-[2rem] bg-blue-600 p-8 md:p-16 text-center text-white shadow-2xl overflow-hidden"
@@ -33,17 +36,21 @@ const CTA = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
+                onClick={openBookingModal}
                 size="lg" 
                 className="bg-white text-blue-600 hover:bg-blue-50 border-none px-8 gap-2 h-14 text-base rounded-full shadow-lg active:scale-95 transition-transform"
               >
                 <Calendar size={18} /> Book Discovery Call
               </Button>
+              
+              {/* Changed "Submit Project Brief" to "Contact Now" */}
               <Button 
+                onClick={openContactModal}
                 variant="outline" 
                 size="lg" 
-                className="border-white/30 text-white hover:bg-white/10 px-8 h-14 text-base rounded-full active:scale-95 transition-transform"
+                className="border-white/30 text-white hover:bg-white/10 px-8 h-14 text-base rounded-full active:scale-95 transition-transform gap-2"
               >
-                Submit Project Brief <ArrowRight size={18} className="ml-2" />
+                <MessageCircle size={18} /> Contact Now
               </Button>
             </div>
 

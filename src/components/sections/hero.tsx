@@ -9,9 +9,11 @@ import {
   LayoutDashboard, 
   Zap, 
   Settings,
-  Calendar
+  Calendar,
+  MessageCircle
 } from "lucide-react";
 import SystemFlow from "./system-flow";
+import { useModals } from "@/lib/modal-context";
 
 const capabilities = [
   { icon: <Monitor size={18} />, label: "Business Websites" },
@@ -21,6 +23,9 @@ const capabilities = [
 ];
 
 const Hero = () => {
+  // Extract both open functions from our context
+  const { openBookingModal, openContactModal } = useModals();
+
   return (
     <section className="relative flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
       {/* Background Decorative Element */}
@@ -61,15 +66,26 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
-          <Button size="lg" className="gap-2 h-14 px-8 text-base rounded-full">
+          <Button 
+            onClick={openBookingModal}
+            size="lg" 
+            className="gap-2 h-14 px-8 text-base rounded-full"
+          >
             <Calendar size={18} /> Book a Call
           </Button>
-          <Button variant="outline" size="lg" className="h-14 px-8 text-base rounded-full border-gray-200 dark:border-gray-800">
-            View My Work <ArrowRight size={18} className="ml-2" />
+          
+          {/* Changed View My Work to Contact Now and connected the function */}
+          <Button 
+            onClick={openContactModal}
+            variant="outline" 
+            size="lg" 
+            className="h-14 px-8 text-base rounded-full border-gray-200 dark:border-gray-800 gap-2"
+          >
+            <MessageCircle size={18} /> Contact Now
           </Button>
         </motion.div>
 
-        {/* Capability Row: "What I Build" */}
+        {/* Capability Row */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -93,7 +109,7 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Real Animated Diagram - Changed overflow-hidden to overflow-visible */}
+      {/* Real Animated Diagram */}
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
