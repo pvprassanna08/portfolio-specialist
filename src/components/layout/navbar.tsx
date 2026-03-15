@@ -10,7 +10,7 @@ const Navbar = () => {
       <div className="flex items-center justify-between w-full max-w-5xl px-6 py-3 bg-white/70 dark:bg-black/70 backdrop-blur-md border border-gray-200 dark:border-gray-800 rounded-full shadow-lg">
         {/* Logo Section */}
         <Link href="/" className="text-sm font-bold tracking-tighter">
-          SYSTEMS <span className="text-gray-500">SPEC</span>
+          PRASSANNA <span className="text-gray-500"></span>
         </Link>
 
         {/* Navigation Links - Hidden on mobile, visible on desktop */}
