@@ -4,11 +4,10 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Loader2, CheckCircle, Send } from "lucide-react";
+import { Loader2, CheckCircle, Send, AlertCircle } from "lucide-react";
 import Modal from "./modal";
 import { Button } from "./button";
 
-// 1. Define the validation rules using Zod
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -16,7 +15,6 @@ const contactSchema = z.object({
   message: z.string().min(10, "Please tell me a bit more about what you want to build"),
 });
 
-// Create a type based on the schema
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 interface ContactModalProps {
@@ -27,6 +25,7 @@ interface ContactModalProps {
 const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const {
     register,
@@ -39,17 +38,30 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
+    setError(null);
     
-    // We will connect the actual API route in a later step
-    // For now, we simulate a delay
     try {
-      console.log("Form Data:", data);
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      // 1. Send the data to our API route
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send message");
+      }
+
+      // 2. On success, show the success screen
       setIsSuccess(true);
       reset();
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong. Please try again.");
+    } catch (err: any) {
+      // 3. Handle errors (e.g., API key missing, network issues)
+      setError(err.message || "Something went wrong. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
@@ -57,6 +69,7 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
 
   const handleClose = () => {
     setIsSuccess(false);
+    setError(null);
     onClose();
   };
 
@@ -70,7 +83,7 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
             </div>
             <h4 className="text-2xl font-bold">Message Sent!</h4>
             <p className="text-gray-600 dark:text-gray-400 max-w-sm">
-              Thank you for reaching out. I will review your message and get back to you within 24 hours.
+              Thank you for reaching out, Prassanna will get back to you within 24 hours.
             </p>
             <Button onClick={handleClose} className="mt-4">
               Close
@@ -78,8 +91,15 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
           </div>
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            {/* Error Message Display */}
+            {error && (
+              <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl flex items-center gap-3 text-red-600 dark:text-red-400 text-sm">
+                <AlertCircle size={18} />
+                {error}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Name Field */}
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-gray-500">
                   Full Name
@@ -94,7 +114,6 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
                 )}
               </div>
 
-              {/* Email Field */}
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-gray-500">
                   Email Address
@@ -110,7 +129,6 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
               </div>
             </div>
 
-            {/* Business Name Field */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-widest text-gray-500">
                 Business / Academy Name
@@ -125,7 +143,6 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
               )}
             </div>
 
-            {/* Message Field */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-widest text-gray-500">
                 How can I help you?

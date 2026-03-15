@@ -13,13 +13,12 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Schedule a Discovery Call">
       <div className="w-full min-h-[600px] bg-white">
-        {/* 
-            NOTE FOR PRASSANNA: 
-            Replace the 'url' below with your actual Calendly link.
-            Example: https://calendly.com/your-name/30min
-        */}
         <InlineWidget
-          url="https://calendly.com/acme-demos/30-minute-meeting"
+          /* 
+             REPLACE the URL below with your actual copied Calendly link.
+             Example: url="https://calendly.com/prassanna/15min"
+          */
+          url="https://calendly.com/pvprassanna08/30min" 
           styles={{
             height: "700px",
             width: "100%",
@@ -28,7 +27,7 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
             backgroundColor: "ffffff",
             hideEventTypeDetails: false,
             hideLandingPageDetails: false,
-            primaryColor: "2563eb", // This matches your blue-600 theme
+            primaryColor: "2563eb",
             textColor: "1f2937",
           }}
         />
