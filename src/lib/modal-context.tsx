@@ -2,9 +2,8 @@
 
 import React, { createContext, useContext, useState } from "react";
 import BookingModal from "@/components/ui/booking-modal";
+import ContactModal from "@/components/ui/contact-modal"; // New Import
 
-// We will build the ContactModal in a future step, 
-// for now, we just prepare the logic to open/close it.
 interface ModalContextType {
   openBookingModal: () => void;
   closeBookingModal: () => void;
@@ -34,11 +33,12 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
       }}
     >
       {children}
-      {/* Calendly Modal */}
+      
+      {/* 1. Calendly Booking Modal */}
       <BookingModal isOpen={isBookingOpen} onClose={closeBookingModal} />
       
-      {/* Contact Form Modal Placeholder */}
-      {/* We will insert the <ContactModal /> here in a later step once built */}
+      {/* 2. Contact Form Modal - Now Connected */}
+      <ContactModal isOpen={isContactOpen} onClose={closeContactModal} />
     </ModalContext.Provider>
   );
 };
